@@ -1,34 +1,26 @@
-#!/bin/python3
+"""Calculate the proportions of positive, negative and zero values."""
 
-import math
-import os
-import random
-import re
-import sys
+import argparse
+from collections.abc import Sequence
 
-# Complete the plusMinus function below.
-def plusMinus(arr):
-    global n
-    res=0
-    negativo =0
-    positivo=0
-    cero =0
-    for i in arr:
-        if i < 0:
-            negativo+=1
-        elif i> 0:
-            positivo+=1
-        else:
-            cero+=1
-    
-    print ( positivo / n)
-    print (negativo/n)
-    print (cero/n)
-            
 
-if __name__ == '__main__':
-    n = 6
+def proportions(numbers: Sequence[int]) -> tuple[float, float, float]:
+    """Return positive, negative and zero proportions for a non-empty sequence."""
+    if not numbers:
+        raise ValueError("Provide at least one number.")
+    positive = sum(number > 0 for number in numbers)
+    negative = sum(number < 0 for number in numbers)
+    zero = len(numbers) - positive - negative
+    return positive / len(numbers), negative / len(numbers), zero / len(numbers)
 
-    arr = [-4, 3, -9, 0, 4, 1 ]
 
-    plusMinus(arr)
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("numbers", nargs="+", type=int, help="one or more integers")
+    args = parser.parse_args()
+    for value in proportions(args.numbers):
+        print(f"{value:.6f}")
+
+
+if __name__ == "__main__":
+    main()
